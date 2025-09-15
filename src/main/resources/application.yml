@@ -1,0 +1,6 @@
+server:
+  port: 9981
+
+logging:
+  level:
+    springframework.web: DEBUG

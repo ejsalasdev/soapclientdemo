@@ -1,0 +1,109 @@
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:sch="http://www.example.com/products"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://www.example.com/products"
+                  targetNamespace="http://www.example.com/products">
+
+    <wsdl:types>
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                   targetNamespace="http://www.example.com/products"
+                   elementFormDefault="qualified">
+
+            <xs:element name="getProductRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="id" type="xs:long"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="getProductResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="product" type="tns:product"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="addProductRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="name" type="xs:string"/>
+                        <xs:element name="price" type="xs:double"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="addProductResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="product" type="tns:product"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:complexType name="product">
+                <xs:sequence>
+                    <xs:element name="id" type="xs:long"/>
+                    <xs:element name="name" type="xs:string"/>
+                    <xs:element name="price" type="xs:double"/>
+                </xs:sequence>
+            </xs:complexType>
+
+        </xs:schema>
+    </wsdl:types>
+
+    <wsdl:message name="getProductRequest">
+        <wsdl:part element="tns:getProductRequest" name="getProductRequest"/>
+    </wsdl:message>
+    <wsdl:message name="getProductResponse">
+        <wsdl:part element="tns:getProductResponse" name="getProductResponse"/>
+    </wsdl:message>
+
+    <wsdl:message name="addProductRequest">
+        <wsdl:part element="tns:addProductRequest" name="addProductRequest"/>
+    </wsdl:message>
+    <wsdl:message name="addProductResponse">
+        <wsdl:part element="tns:addProductResponse" name="addProductResponse"/>
+    </wsdl:message>
+
+    <wsdl:portType name="ProductsPort">
+        <wsdl:operation name="getProduct">
+            <wsdl:input message="tns:getProductRequest" name="getProductRequest"/>
+            <wsdl:output message="tns:getProductResponse" name="getProductResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="addProduct">
+            <wsdl:input message="tns:addProductRequest" name="addProductRequest"/>
+            <wsdl:output message="tns:addProductResponse" name="addProductResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="ProductsPortSoap11" type="tns:ProductsPort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="getProduct">
+            <soap:operation soapAction="http://www.example.com/products/getProduct"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="addProduct">
+            <soap:operation soapAction="http://www.example.com/products/addProduct"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="ProductsPortService">
+        <wsdl:port binding="tns:ProductsPortSoap11" name="ProductsPortSoap11">
+            <soap:address location="http://localhost:9980/ws"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>
